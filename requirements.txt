@@ -1,0 +1,18 @@
+# --- 設定・データ ---
+python-dotenv>=1.0
+pydantic>=2.6
+PyYAML>=6.0
+
+# --- HTTP / API ---
+requests>=2.31
+
+# --- トレンド取得(P1で使用) ---
+google-api-python-client>=2.120   # YouTube Data API v3
+pytrends>=4.9                      # Google Trends
+
+# --- 動画合成 ---
+# FFmpeg 本体は別途インストール（PATHに通す）。以下はPythonラッパ。
+ffmpeg-python>=0.2
+
+# --- 字幕タイミング(任意・P2以降。重いので必要時のみ) ---
+# faster-whisper>=1.0

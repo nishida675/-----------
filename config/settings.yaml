@@ -1,0 +1,56 @@
+# ショート動画作成ツール 設定（無料構成）
+
+regions: [JP]
+languages: [ja]
+max_duration_sec: 60
+
+# 動画フォーマット
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+
+# 題材ランキング（P1で使用・ルールベース）
+topic_ranking:
+  candidates_per_run: 10
+  min_video_count: 2        # 何本以上の人気動画に出たキーワードを候補にするか
+  weights:
+    search_volume: 0.45     # 何本の人気動画で横断的に出たか（=トレンドの強さ）
+    view_velocity: 0.35     # 動画の伸び速度（=勢い）
+    growth_rate: 0.20       # Google Trendsの急上昇度（取得できた時のみ効く）
+    low_competition: 0.0    # 競合の少なさ（現データでは測れないため当面0）
+
+# 素材取得
+assets:
+  provider_priority: [pexels, pixabay]   # 上から順に検索
+  orientation: portrait                  # 縦型優先
+  per_scene: 1                           # 1シーンあたり取得数
+
+# ナレーション（VOICEVOX）
+tts:
+  engine: voicevox
+  speaker_id: 3        # VOICEVOX話者ID（3=ずんだもん ノーマル等。要に応じ変更）
+  speed_scale: 1.0
+  pitch_scale: 0.0
+
+# 字幕
+subtitle:
+  font: "Yu Gothic UI"   # Windows標準の日本語フォント
+  font_size: 64
+  y_ratio: 0.6           # 縦位置(0=上, 0.5=中央, 1=下)。0.6=中央より少し下
+  outline: 4             # 黒縁の太さ
+
+# BGM（任意・ファイルを置いたら使用）
+bgm:
+  enabled: false
+  path: ""
+  volume: 0.12          # ナレーションに対する相対音量
+
+# 品質ゲート
+review_gate:
+  max_silence_sec: 1.5
+
+# 出力
+output:
+  dir: ./output
+  platforms: [youtube, tiktok]

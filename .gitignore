@@ -1,0 +1,12 @@
+# 秘密情報
+.env
+
+# 生成物・中間ファイル
+output/
+storage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
